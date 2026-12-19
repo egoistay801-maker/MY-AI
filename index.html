@@ -1,142 +1,329 @@
-<!doctype html>
+
+
+<!DOCTYPE html>
+
 <html lang="es">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b16">
-<title>BLUE-F | Centro digital</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MY AI</title>
+
 <style>
-:root{color-scheme:dark;--bg:#080b16;--panel:#111a2b;--panel2:#17233a;--line:#293955;--blue:#6685ff;--cyan:#54d8ef;--txt:#f3f6ff;--muted:#a7b5ce}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2b56 0,#080b16 48%);color:var(--txt);font:15px system-ui,Arial,sans-serif;min-height:100vh}
-button,input,textarea,select{font:inherit;color:inherit;border:1px solid var(--line);background:#0b1221;border-radius:11px;padding:11px}
-button{cursor:pointer;background:#526fe8;border:0;font-weight:650}button.alt{background:#263550}button.danger{background:#6b3042}
-button:focus,input:focus,textarea:focus{outline:2px solid var(--cyan);outline-offset:1px}
-header{padding:22px 18px 12px;max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#6c8bff,#3bd1e7);color:#07101f;font-weight:950;font-size:20px}
-h1{font-size:1.65rem;letter-spacing:.16em;margin:0}.sub{color:var(--muted);font-size:.88rem}
-main{max-width:1180px;margin:auto;padding:10px 18px 36px}
-.searchbox{display:flex;gap:8px;margin:16px 0 12px}.searchbox input{flex:1;min-width:0;font-size:1.02rem}
-.engines,.toolbar,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.engines button{font-size:.85rem;padding:8px 12px}
-.tabs{display:flex;gap:7px;overflow:auto;padding:8px 0 14px}
-.tab{white-space:nowrap;background:#17233a;border:1px solid var(--line);border-radius:999px;padding:9px 15px;color:var(--muted);cursor:pointer}
-.tab.active{background:#526fe8;color:white;border-color:#7891ff}
-.view{display:none}.view.active{display:block}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 12px}
-h2{font-size:1.1rem;margin:0}.muted{color:var(--muted);font-size:.88rem}
-.card{background:linear-gradient(145deg,#17233a,#101827);border:1px solid var(--line);border-radius:17px;padding:16px;margin:10px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}
-.tile{background:linear-gradient(145deg,#17233a,#101827);border:1px solid var(--line);border-radius:15px;padding:15px;min-height:94px;text-align:left;text-decoration:none;display:block;color:var(--txt);cursor:pointer}
-.tile:hover{border-color:var(--blue);transform:translateY(-2px)}.tile .emoji{font-size:1.5rem}.tile b{display:block;margin-top:7px}.tile small{color:var(--muted)}
-.folder{border:1px solid var(--line);background:#111a2b;border-radius:15px;padding:14px}.folder h3{margin:0 0 10px;font-size:1rem}.folder-links{display:flex;gap:7px;flex-wrap:wrap}.mini-link{border:1px solid var(--line);border-radius:9px;padding:7px 9px;color:var(--txt);background:#0b1221;font-size:.85rem;text-decoration:none}
-input,textarea{width:100%}textarea{min-height:130px;resize:vertical}
-.formline{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.formline input{flex:1;min-width:140px}
-.browserbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}.browserbar input{min-width:0}
-iframe.browser{width:100%;height:58vh;min-height:350px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:12px}
-.bookmark{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
-#clock{font-size:2rem;font-weight:800}#timer{font-size:2.4rem;font-weight:800;letter-spacing:.06em}
-.task{display:flex;gap:8px;align-items:center;margin:9px 0}.task input{width:auto}
-footer{text-align:center;color:var(--muted);padding:25px}
-@media(max-width:600px){header{padding-top:16px}.browserbar{grid-template-columns:1fr 1fr}.browserbar input{grid-column:1/-1}.searchbox{flex-wrap:wrap}.searchbox button{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;
+
+ background:#080b14;
+
+ color:white;
+
+ font-family:Arial,sans-serif;
+
+}
+
+header{
+
+ padding:22px;
+
+ background:#111a2c;
+
+ display:flex;
+
+ justify-content:space-between;
+
+ align-items:center;
+
+ border-bottom:1px solid #293953;
+
+}
+
+.logo{color:#39e6b0;font-size:26px;font-weight:bold}
+
+.status{color:#39e6b0;font-size:12px}
+
+main{max-width:1000px;margin:auto;padding:20px}
+
+h2{margin-top:28px;font-size:19px}
+
+.search{
+
+ display:flex;gap:9px;margin:15px 0;
+
+}
+
+input{
+
+ min-width:0;flex:1;padding:14px;
+
+ border:1px solid #34435d;
+
+ border-radius:12px;
+
+ background:#172238;color:white;
+
+ font-size:15px;
+
+}
+
+button{
+
+ border:0;border-radius:11px;
+
+ padding:13px 17px;
+
+ background:#39e6b0;color:#06140f;
+
+ font-weight:bold;cursor:pointer;
+
+}
+
+.grid{
+
+ display:grid;
+
+ grid-template-columns:repeat(2,1fr);
+
+ gap:12px;
+
+}
+
+.card{
+
+ background:#172238;
+
+ border:1px solid #293953;
+
+ border-radius:15px;
+
+ padding:18px;
+
+ text-decoration:none;
+
+ color:white;
+
+ display:block;
+
+}
+
+.card span{font-size:28px}
+
+.card h3{margin:10px 0 5px}
+
+.card p{color:#9eabc0;font-size:13px;margin:0}
+
+.browser{
+
+ background:#111a2c;
+
+ border:1px solid #293953;
+
+ border-radius:15px;
+
+ padding:15px;
+
+ margin-top:15px;
+
+}
+
+.browser iframe{
+
+ width:100%;height:400px;
+
+ border:0;border-radius:10px;
+
+ background:white;
+
+ margin-top:15px;
+
+}
+
+.note{color:#aab5c8;font-size:12px}
+
+.quick{
+
+ display:flex;gap:8px;flex-wrap:wrap;
+
+ margin:15px 0;
+
+}
+
+.quick button{font-size:12px}
+
+footer{text-align:center;color:#8290a8;padding:30px}
+
 </style>
+
 </head>
+
 <body>
+
 <header>
- <div class="brand"><div class="logo">B</div><div><h1>BLUE-F</h1><div class="sub">Tu espacio digital</div></div></div>
- <div class="row"><span class="sub" id="dateLabel">Cargando fecha...</span><button class="alt" id="settingsBtn">⚙️ Ajustes</button></div>
+
+<div class="logo">MY AI ✨</div>
+
+<div class="status">● ONLINE</div>
+
 </header>
+
 <main>
- <form class="searchbox" id="searchForm"><input id="searchInput" type="search" placeholder="Busca en la web..." autocomplete="off"><button type="submit">Buscar</button></form>
- <div class="engines">
-  <button class="alt" data-search="google">Google</button><button class="alt" data-search="bing">Bing</button><button class="alt" data-search="ddg">DuckDuckGo</button><button class="alt" data-search="images">Imágenes</button><button class="alt" data-search="videos">Videos</button>
- </div>
- <nav class="tabs" aria-label="Secciones">
-  <button class="tab active" data-view="home">⌂ Inicio</button><button class="tab" data-view="browser">🌐 Navegador</button><button class="tab" data-view="apps">▦ Aplicaciones</button><button class="tab" data-view="folders">📁 Carpetas</button><button class="tab" data-view="saved">⭐ Favoritos</button><button class="tab" data-view="study">📚 Study mode</button>
- </nav>
 
- <section class="view active" id="home">
-  <div class="section-head"><h2>Acceso rápido</h2><span class="muted">Tus páginas favoritas en un solo lugar</span></div>
-  <div class="grid" id="homeTiles"></div>
-  <div class="section-head"><h2>Mis carpetas</h2><button id="quickFolder" class="alt">＋ Nueva carpeta</button></div>
-  <div class="grid" id="homeFolders"></div>
-  <div class="card"><b>💡 Consejo</b><p class="muted">Agrega tus propias páginas desde Aplicaciones o crea carpetas para organizarlas.</p></div>
- </section>
+<h2>🔎 Buscar en Internet</h2>
 
- <section class="view" id="browser">
-  <div class="section-head"><h2>Navegador BLUE-F</h2><span class="muted">Vista integrada cuando el sitio lo permite</span></div>
-  <div class="browserbar"><input id="urlInput" placeholder="Escribe una dirección, por ejemplo wikipedia.org"><button id="goUrl">Ir</button><button class="alt" id="externalUrl">Abrir afuera</button></div>
-  <p class="muted" id="browserStatus">Algunas páginas bloquean la carga dentro de otras webs. Si no abre aquí, usa “Abrir afuera”.</p>
-  <iframe class="browser" id="browserFrame" title="Navegador BLUE-F" src="about:blank" referrerpolicy="strict-origin-when-cross-origin"></iframe>
- </section>
+<form class="search" action="https://www.google.com/search" method="GET">
 
- <section class="view" id="apps">
-  <div class="section-head"><h2>Aplicaciones</h2><button id="addApp">＋ Agregar página</button></div>
-  <div class="grid" id="appTiles"></div>
-  <p class="muted">Las páginas externas se abren en una pestaña del navegador. BLUE-F no puede eliminar las restricciones propias de otros sitios o redes.</p>
- </section>
+<input name="q" placeholder="Busca lo que quieras..." required>
 
- <section class="view" id="folders">
-  <div class="section-head"><h2>Mis carpetas</h2><button id="addFolder">＋ Crear carpeta</button></div>
-  <div class="grid" id="folderGrid"></div>
- </section>
+<button>Buscar</button>
 
- <section class="view" id="saved">
-  <div class="section-head"><h2>Favoritos</h2><span class="muted">Páginas guardadas</span></div>
-  <div id="bookmarkList" class="card"></div>
-  <div class="card"><b>Guardar un favorito</b><div class="formline"><input id="favName" placeholder="Nombre"><input id="favUrl" placeholder="Dirección web"></div><button id="saveFav">Guardar favorito</button></div>
- </section>
+</form>
 
- <section class="view" id="study">
-  <div class="section-head"><h2>Study mode</h2></div>
-  <div class="grid">
-   <div class="card"><b>🕒 Reloj</b><div id="clock">--:--:--</div><small id="clockDate" class="muted"></small></div>
-   <div class="card"><b>⏳ Temporizador</b><div id="timer">25:00</div><div class="row"><button id="startTimer">Iniciar</button><button class="alt" id="pauseTimer">Pausar</button><button class="alt" id="resetTimer">Reiniciar</button></div></div>
-  </div>
-  <div class="card"><b>📝 Mis notas</b><textarea id="notes" placeholder="Escribe tus notas..."></textarea><small class="muted">Se guardan en este navegador.</small></div>
-  <div class="card"><b>✅ Lista de tareas</b><div class="formline"><input id="taskInput" placeholder="Nueva tarea"><button id="addTask">Añadir</button></div><div id="taskList"></div></div>
-  <div class="card"><b>🧮 Calculadora</b><div class="formline"><input id="calcInput" placeholder="Ej. (12+8)*3"><button id="calcBtn">Calcular</button></div><div id="calcOutput" class="muted"></div></div>
- </section>
+<h2>🌐 Navegador MY AI</h2>
+
+<div class="browser">
+
+<form class="search" id="browserForm">
+
+<input id="address" placeholder="Escribe una dirección web..." required>
+
+<button>Abrir</button>
+
+</form>
+
+<div class="quick">
+
+<button onclick="openSite('https://www.google.com')">Google</button>
+
+<button onclick="openSite('https://www.wikipedia.org')">Wikipedia</button>
+
+<button onclick="openSite('https://www.youtube.com')">YouTube</button>
+
+</div>
+
+<iframe id="viewer" title="Navegador MY AI"
+
+sandbox="allow-scripts allow-forms allow-same-origin allow-popups"
+
+referrerpolicy="strict-origin-when-cross-origin">
+
+</iframe>
+
+<p class="note">
+
+Algunas páginas no permiten mostrarse dentro de MY AI.
+
+Puedes abrirlas con su botón de acceso.
+
+</p>
+
+</div>
+
+<h2>🚀 Aplicaciones</h2>
+
+<div class="grid">
+
+<a class="card" href="https://chatgpt.com/">
+
+<span>🤖</span><h3>ChatGPT</h3>
+
+<p>Inteligencia artificial</p></a>
+
+<a class="card" href="https://www.google.com/">
+
+<span>🔍</span><h3>Google</h3>
+
+<p>Buscar información</p></a>
+
+<a class="card" href="https://www.youtube.com/">
+
+<span>▶️</span><h3>YouTube</h3>
+
+<p>Videos y entretenimiento</p></a>
+
+<a class="card" href="https://open.spotify.com/">
+
+<span>🎵</span><h3>Spotify</h3>
+
+<p>Música y podcasts</p></a>
+
+<a class="card" href="https://www.roblox.com/">
+
+<span>🎮</span><h3>Roblox</h3>
+
+<p>Juegos online</p></a>
+
+<a class="card" href="https://www.crazygames.com/">
+
+<span>🕹️</span><h3>CrazyGames</h3>
+
+<p>Juegos de navegador</p></a>
+
+<a class="card" href="https://www.wikipedia.org/">
+
+<span>📚</span><h3>Wikipedia</h3>
+
+<p>Aprender y explorar</p></a>
+
+<a class="card" href="https://www.google.com/imghp">
+
+<span>🖼️</span><h3>Imágenes</h3>
+
+<p>Buscar imágenes</p></a>
+
+</div>
+
 </main>
-<footer>BLUE-F · Hecho para organizar tu mundo digital</footer>
+
+<footer>MY AI © 2026 · Tu mundo digital</footer>
 
 <script>
-const $=id=>document.getElementById(id);
-const defaultApps=[
- {name:'Roblox',url:'https://www.roblox.com/',icon:'🎮',desc:'Juegos online'},
- {name:'Juegos web',url:'https://www.crazygames.com/',icon:'🕹️',desc:'CrazyGames'},
- {name:'ChatGPT',url:'https://chatgpt.com/',icon:'🤖',desc:'Asistente IA'},
- {name:'Gemini',url:'https://gemini.google.com/',icon:'✨',desc:'Google AI'},
- {name:'YouTube',url:'https://www.youtube.com/',icon:'▶️',desc:'Videos'},
- {name:'Spotify',url:'https://open.spotify.com/',icon:'🎵',desc:'Música'},
- {name:'Discord',url:'https://discord.com/app',icon:'💬',desc:'Comunidades'},
- {name:'Wikipedia',url:'https://www.wikipedia.org/',icon:'📖',desc:'Enciclopedia'}
-];
-function load(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}}
-let apps=load('bluef_apps',defaultApps),folders=load('bluef_folders',[{name:'Estudio',links:[]},{name:'Entretenimiento',links:[]}]),favs=load('bluef_favs',[]);
-function save(){localStorage.setItem('bluef_apps',JSON.stringify(apps));localStorage.setItem('bluef_folders',JSON.stringify(folders));localStorage.setItem('bluef_favs',JSON.stringify(favs))}
-function safeUrl(raw){let v=raw.trim();if(!v)return '';if(!/^https?:\/\//i.test(v))v='https://'+v;try{let u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
-function openSearch(engine){let q=$('searchInput').value.trim();if(!q){$('searchInput').focus();return}let e=encodeURIComponent(q),urls={google:'https://www.google.com/search?q='+e,bing:'https://www.bing.com/search?q='+e,ddg:'https://duckduckgo.com/?q='+e,images:'https://www.google.com/search?tbm=isch&q='+e,videos:'https://www.youtube.com/results?search_query='+e};window.open(urls[engine]||urls.google,'_blank','noopener')}
-$('searchForm').addEventListener('submit',e=>{e.preventDefault();openSearch('google')});
-document.querySelectorAll('[data-search]').forEach(b=>b.onclick=()=>openSearch(b.dataset.search));
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view))});
-function goBrowser(){let u=safeUrl($('urlInput').value);if(!u){$('browserStatus').textContent='Escribe una dirección válida.';return}window.bluefCurrentUrl=u;$('browserFrame').src=u;$('browserStatus').textContent='Intentando abrir '+u+'. Si no carga, el sitio puede bloquear iframes.'}
-$('goUrl').onclick=goBrowser;$('urlInput').addEventListener('keydown',e=>{if(e.key==='Enter')goBrowser()});
-$('externalUrl').onclick=()=>{if(window.bluefCurrentUrl)window.open(window.bluefCurrentUrl,'_blank','noopener');else $('browserStatus').textContent='Primero escribe una dirección y pulsa Ir.'};
-function tile(app){let a=document.createElement('a');a.className='tile';a.href=app.url;a.target='_blank';a.rel='noopener';a.innerHTML='<span class="emoji"></span><b></b><small></small>';a.querySelector('.emoji').textContent=app.icon||'🌐';a.querySelector('b').textContent=app.name;a.querySelector('small').textContent=app.desc||app.url;return a}
-function renderApps(){['homeTiles','appTiles'].forEach(id=>{$(id).replaceChildren(...apps.map(tile))})}
-function renderFolders(){let targets=[$('folderGrid'),$('homeFolders')];targets.forEach((container,idx)=>{container.replaceChildren();folders.forEach((f,i)=>{let box=document.createElement('div');box.className='folder';let h=document.createElement('h3');h.textContent='📁 '+f.name;box.append(h);let links=document.createElement('div');links.className='folder-links';(f.links||[]).forEach(l=>{let a=document.createElement('a');a.className='mini-link';a.href=l.url;a.target='_blank';a.rel='noopener';a.textContent=l.name;links.append(a)});box.append(links);if(idx===0){let row=document.createElement('div');row.className='row';row.style.marginTop='10px';let add=document.createElement('button');add.className='alt';add.textContent='＋ Enlace';add.onclick=()=>{let name=prompt('Nombre del enlace:');if(!name)return;let url=safeUrl(prompt('Dirección web:')||'');if(!url)return;f.links.push({name,url});save();renderFolders()};let rename=document.createElement('button');rename.className='alt';rename.textContent='Renombrar';rename.onclick=()=>{let n=prompt('Nuevo nombre:',f.name);if(n&&n.trim()){f.name=n.trim();save();renderFolders()}};let del=document.createElement('button');del.className='danger';del.textContent='Eliminar';del.onclick=()=>{if(confirm('¿Eliminar esta carpeta?')){folders.splice(i,1);save();renderFolders()}};row.append(add,rename,del);box.append(row)}container.append(box)})})}
-function newFolder(){let n=prompt('Nombre de la carpeta:');if(n&&n.trim()){folders.push({name:n.trim(),links:[]});save();renderFolders()}}
-$('addFolder').onclick=newFolder;$('quickFolder').onclick=newFolder;
-$('addApp').onclick=()=>{let name=prompt('Nombre de la página:');if(!name)return;let url=safeUrl(prompt('Dirección web:')||'');if(!url){alert('Dirección no válida.');return}apps.push({name:name.trim(),url,icon:'🌐',desc:'Mi acceso directo'});save();renderApps()};
-function renderFavs(){$('bookmarkList').replaceChildren();if(!favs.length){$('bookmarkList').textContent='Todavía no tienes favoritos.';return}favs.forEach((f,i)=>{let row=document.createElement('div');row.className='bookmark';let a=document.createElement('a');a.href=f.url;a.target='_blank';a.rel='noopener';a.textContent='⭐ '+f.name;a.style.color='white';let del=document.createElement('button');del.className='danger';del.textContent='Quitar';del.onclick=()=>{favs.splice(i,1);save();renderFavs()};row.append(a,del);$('bookmarkList').append(row)})}
-$('saveFav').onclick=()=>{let name=$('favName').value.trim(),url=safeUrl($('favUrl').value);if(!name||!url){alert('Escribe un nombre y una dirección válida.');return}favs.push({name,url});$('favName').value='';$('favUrl').value='';save();renderFavs()};
-$('settingsBtn').onclick=()=>alert('BLUE-F guarda tus carpetas, favoritos, notas y tareas en el almacenamiento local de este navegador. Si borras los datos del navegador, podrías perderlos.');
-function tick(){let d=new Date();$('clock').textContent=d.toLocaleTimeString();$('clockDate').textContent=d.toLocaleDateString();$('dateLabel').textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}tick();setInterval(tick,1000);
-$('notes').value=localStorage.getItem('bluef_notes')||'';$('notes').oninput=()=>localStorage.setItem('bluef_notes',$('notes').value);
-let tasks=load('bluef_tasks',[]);function renderTasks(){$('taskList').replaceChildren();tasks.forEach((t,i)=>{let label=document.createElement('label');label.className='task';let cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=()=>{tasks[i].done=cb.checked;saveTasks()};let span=document.createElement('span');span.textContent=t.text;if(t.done)span.style.textDecoration='line-through';let del=document.createElement('button');del.className='danger';del.textContent='×';del.onclick=()=>{tasks.splice(i,1);saveTasks()};label.append(cb,span,del);$('taskList').append(label)})}function saveTasks(){localStorage.setItem('bluef_tasks',JSON.stringify(tasks));renderTasks()}
-$('addTask').onclick=()=>{let v=$('taskInput').value.trim();if(v){tasks.push({text:v,done:false});$('taskInput').value='';saveTasks()}};$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click()});renderTasks();
-let remaining=1500,timer=null;function showTimer(){$('timer').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}showTimer();$('startTimer').onclick=()=>{if(timer)return;timer=setInterval(()=>{if(remaining>0){remaining--;showTimer()}else{clearInterval(timer);timer=null;alert('¡Terminaste!')}},1000)};$('pauseTimer').onclick=()=>{clearInterval(timer);timer=null};$('resetTimer').onclick=()=>{clearInterval(timer);timer=null;remaining=1500;showTimer()};
-$('calcBtn').onclick=()=>{try{let s=$('calcInput').value.trim();if(!s||!/^[0-9+\-*/(). %]+$/.test(s))throw 0;let n=Function('"use strict";return ('+s+')')();$('calcOutput').textContent=Number.isFinite(n)?'= '+n:'Operación no válida'}catch{$('calcOutput').textContent='Operación no válida'}};
-renderApps();renderFolders();renderFavs();
+
+function openSite(url){
+
+ document.getElementById('address').value=url;
+
+ document.getElementById('viewer').src=url;
+
+}
+
+document.getElementById('browserForm').addEventListener('submit',function(e){
+
+ e.preventDefault();
+
+ let address=document.getElementById('address').value.trim();
+
+ if(!address)return;
+
+ if(!/^https?:\/\//i.test(address)){
+
+  address='https://'+address;
+
+ }
+
+ try{
+
+  let url=new URL(address);
+
+  if(!['http:','https:'].includes(url.protocol))return;
+
+  document.getElementById('viewer').src=url.href;
+
+ }catch(error){
+
+  alert('Dirección no válida');
+
+ }
+
+});
+
 </script>
+
 </body>
+
+</html>
